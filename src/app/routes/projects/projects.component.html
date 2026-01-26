@@ -1,1 +1,17 @@
-<p>projects works!</p>
+<div class="projects-container">
+    <div class="projects-list">
+        @for (project of personalProjects; track $index) {
+            <div class="project-card">
+                <div class="project-card-header">
+                    <h3>{{project.name}}</h3>
+                </div>
+                <div class="project-card-body">
+                    <p>{{project.description}}</p>
+                </div>
+                <div class="project-card-footer">
+                    <a [href]="project.link" target="_blank">View Project</a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

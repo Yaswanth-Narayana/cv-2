@@ -49,6 +49,14 @@ export class AboutMeComponent implements AfterViewInit {
             ],
             description : ''
         }, {
+            name : 'InnCircles Arena',
+            sub : 'Arena is a platform for managing and organizing construction sites and events.',
+            key : 'inn-arena',
+            tech : [
+                'Angular', 'Node Js', 'Nest Js', 'MongoDB', 'TypeScript', 'AWS Lambda Services', 'Sockets', 'Microservices'
+            ],
+            description : ''
+        }, {
             name : 'RestoBar-B',
             sub : 'An online platform for booking dine-out experiences at restobars.',
             key : 'meta-resto',
