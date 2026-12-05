@@ -1,5 +1,5 @@
 import { AfterViewInit, Component, signal, ElementRef, viewChild } from '@angular/core';
-import { RESUME, EDUCATION, EXPERIENCE } from '../../shared/constants/personal.constant';
+import { RESUME, EDUCATION, EXPERIENCE, SKILLS } from '../../shared/constants/personal.constant';
 import { DatePipe } from '@angular/common';
 
 @Component({
@@ -22,6 +22,8 @@ export class AboutMeComponent implements AfterViewInit {
     EDUCATION = EDUCATION
 
     EXPERIENCE = EXPERIENCE
+
+    SKILLS = SKILLS
 
     productDetails = [
         {
@@ -50,12 +52,20 @@ export class AboutMeComponent implements AfterViewInit {
             description : ''
         }, {
             name : 'InnCircles Arena',
-            sub : 'Arena is a platform for managing and organizing construction sites and events.',
+            sub : 'Arena is a construction SaaS product for project planning, documentation and RFI forms, built on a distributed microservices architecture.',
             key : 'inn-arena',
             tech : [
-                'Angular', 'Node Js', 'Nest Js', 'MongoDB', 'TypeScript', 'AWS Lambda Services', 'Sockets', 'Microservices'
+                'Angular', 'Node Js', 'Nest Js', 'MongoDB', 'TypeScript', 'AWS Lambda Services', 'Microservices', 'Autodesk APIs', 'ArcGIS'
             ],
-            description : ''
+            description : 'Integrated Autodesk (BIM) and ArcGIS (GIS) APIs into the core planning modules, and built BIM simulations and work-status filters over millions of records by streaming the data as NDJSON. Optimized the PDF-merge logic from O(n²) to O(n log n).'
+        }, {
+            name : 'Control Centre',
+            sub : 'Manages all tenant subscriptions and automatically provisions the required resources when a tenant is onboarded.',
+            key : 'inn-control-centre',
+            tech : [
+                'Angular', 'Node Js', 'Terraform', 'AWS CodeBuild', 'AWS SAM', 'CI/CD'
+            ],
+            description : 'Built with the DevOps team using Terraform and AWS CodeBuild, cutting tenant onboarding from about a day to 1–2 hours and letting non-technical ops provision servers and resources on demand.'
         }, {
             name : 'RestoBar-B',
             sub : 'An online platform for booking dine-out experiences at restobars.',

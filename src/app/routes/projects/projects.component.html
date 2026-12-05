@@ -1,16 +1,28 @@
 <div class="projects-container">
+    <span class="comment">personal projects</span>
     <div class="projects-list">
-        @for (project of personalProjects; track $index) {
+        @for (project of personalProjects; track project.name) {
             <div class="project-card">
                 <div class="project-card-header">
                     <h3>{{project.name}}</h3>
+                    @if (project.upcoming) {
+                        <span class="badge">in progress</span>
+                    }
                 </div>
+                <span class="tagline">{{project.tagline}}</span>
                 <div class="project-card-body">
                     <p>{{project.description}}</p>
+                    <div class="tags">
+                        @for (tech of project.technologies; track tech) {
+                            <span class="tag">{{tech}}</span>
+                        }
+                    </div>
                 </div>
-                <div class="project-card-footer">
-                    <a [href]="project.link" target="_blank">View Project</a>
-                </div>
+                @if (project.link) {
+                    <div class="project-card-footer">
+                        <a [href]="project.link" target="_blank" rel="noopener">view-project</a>
+                    </div>
+                }
             </div>
         }
     </div>

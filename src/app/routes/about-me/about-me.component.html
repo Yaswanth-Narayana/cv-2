@@ -21,17 +21,9 @@
             <div>
                 <h5>Skills: </h5>
                 <div class="tags">
-                    <span class="tag">JavaScript</span>
-                    <span class="tag">TypeScript</span>
-                    <span class="tag">NodeJS</span>
-                    <span class="tag">MongoDB</span>
-                    <span class="tag">ExpressJS</span>
-                    <span class="tag">Angular</span>
-                    <span class="tag">Python</span>
-                    <span class="tag">C, C++</span>
-                    <span class="tag">React</span>
-                    <span class="tag">AWS Lambda</span>
-                    <span class="tag">Mocha</span>
+                    @for (skill of SKILLS; track skill) {
+                        <span class="tag">{{skill}}</span>
+                    }
                 </div>
             </div>
             <div>
@@ -43,7 +35,7 @@
 
                 @for(education of EDUCATION; track $index) {
                     <p>
-                        - Graduated with {{education.degree}} in {{education.specification}} from {{education.institution}} in
+                        - Graduated with {{education.degree}}@if (education.specification) { in {{education.specification}}} from {{education.institution}} in
                         {{education.completionYear}}, achieving an CGPA of {{education.grade}}
                     </p>
                 }
@@ -58,7 +50,7 @@
                             <div class="work-card">
                                 <h4>{{exp.position}}</h4>
                                 <div class="caption">
-                                    <span class="company">{{exp.company}}, Remote</span>
+                                    <span class="company">{{exp.company}}, {{exp.location}}</span>
                                     <span class="duration">{{exp.startDate | date : 'dd/MM/yyyy'}} - {{(exp.endDate | date : 'dd/MM/yyyy') ?? 'Present'}}</span>
                                 </div>
                                 <div class="products">
