@@ -1,0 +1,65 @@
+# Builds the Angular app and publishes it to the `master` branch (GitHub Pages),
+# doing in CI what deploy.sh does locally. Runs on every push to main,
+# which includes merged pull requests.
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: false
+
+env:
+  DEPLOY_BRANCH: master
+  DIST_DIR: dist/cv-2/browser
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npx ng build --configuration=production --base-href '/cv-2/'
+
+      - name: Publish build to the deploy branch
+        env:
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -e
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898+github-actions[bot]@users.noreply.github.com"
+
+          # Check out the current deploy branch so its history is kept.
+          git clone --depth 1 --branch "$DEPLOY_BRANCH" \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" deploy-out
+          cd deploy-out
+
+          # Replace everything except .gitignore with the new build, as deploy.sh does.
+          git ls-files | grep -v '^\.gitignore$' | xargs -r git rm -rq
+          cp -r "../$DIST_DIR/." .
+          touch .nojekyll
+
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Build output unchanged; nothing to deploy."
+            exit 0
+          fi
+          git commit -m "Deploy: ${COMMIT_SHA}"
+          git push origin "$DEPLOY_BRANCH"
