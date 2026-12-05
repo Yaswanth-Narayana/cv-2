@@ -14,7 +14,7 @@ export class HomeComponent {
         firstName : 'Yaswanth Narayana',
         lastName : 'Pilla',
         role : 'Full Stack Developer',
-        started : new Date('05/01/2024')
+        started : new Date('08/21/2023')
     })
 
     RESUME = RESUME
